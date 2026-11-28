@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pixiv / FANBOX / pixivcoban / Encyclopedia UI Translator (JA → EN)
 // @namespace    https://github.com/Naitrate/pixiv-en-translator
-// @version      1.3.2
+// @version      1.3.3
 // @description  Translates Pixiv, FANBOX, and Pixiv Encyclopedia UI to English, restores official Pixiv English tag translations & descriptions, auto-redirects dic.pixiv.net to en-dic.pixiv.net (or translates JP-only entries), and machine-translates pixivcoban — while keeping your Pixiv account language set to Japanese.
 // @author       Naitrate
 // @homepageURL  https://github.com/Naitrate/pixiv-en-translator
@@ -849,6 +849,9 @@
     '年齢確認': 'Age verification',
     'はい、18歳以上です': 'Yes, I am 18 or older',
     'おすすめクリエイター': 'Recommended creators',
+    'おすすめのクリエイター': 'Recommended creators',
+    '支援中のクリエイターのみ表示': 'Show supported creators only',
+    'フォロー中のクリエイターのみ表示': 'Show following creators only',
     '新着クリエイター': 'New creators',
     '最近チェックしたクリエイター': 'Recently viewed creators',
     '投稿はまだありません': 'No posts yet',
