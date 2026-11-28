@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pixiv / FANBOX / pixivcoban / Encyclopedia UI Translator (JA → EN)
 // @namespace    https://github.com/Naitrate/pixiv-en-translator
-// @version      1.3.1
+// @version      1.3.2
 // @description  Translates Pixiv, FANBOX, and Pixiv Encyclopedia UI to English, restores official Pixiv English tag translations & descriptions, auto-redirects dic.pixiv.net to en-dic.pixiv.net (or translates JP-only entries), and machine-translates pixivcoban — while keeping your Pixiv account language set to Japanese.
 // @author       Naitrate
 // @homepageURL  https://github.com/Naitrate/pixiv-en-translator
@@ -284,6 +284,66 @@
     'マンガを投稿': 'Submit manga',
     'うごイラを投稿': 'Submit ugoira',
     '小説を投稿': 'Submit novel',
+
+    // --- Upload / Submit Work Pages (Illust, Manga, Ugoira, Novel) ---
+    'タイトル': 'Title',
+    'タイトルを翻訳': 'Translate title',
+    'キャプションを書く': 'Write a caption',
+    'キャプションを翻訳': 'Translate caption',
+    'タイトル・キャプションを翻訳': 'Translate title & caption',
+    '必須': 'Required',
+    '任意': 'Optional',
+    '画像を追加': 'Add images',
+    'アップロードできます': 'can be uploaded',
+    '他のユーザーによるタグ編集を受け付けない': 'Prevent other users from editing tags',
+    '年齢制限とはなんですか': 'What is age restriction?',
+    'AI生成作品とはなんですか': 'What are AI-generated works?',
+    '公開範囲': 'Visibility',
+    '作品コメント': 'Comments',
+    '他のユーザーによるコレクションへの掲載を受け付ける': 'Allow others to add to collections',
+    '他のユーザーによるコレクションへの掲載': 'Allow others to add to collections',
+    '受け付ける': 'Allow',
+    'コレクションとはなんですか': 'What are collections?',
+    'オリジナル作品': 'Original work',
+    '作品の言語': 'Work language',
+    '本文から自動判定': 'Auto-detect from body text',
+    '英語': 'English',
+    '韓国語': 'Korean',
+    '中国語（簡体字）': 'Chinese (Simplified)',
+    '中国語（繁体字）': 'Chinese (Traditional)',
+    'シリーズを作成': 'Create series',
+    '1. ファイルのアップロード': '1. Upload files',
+    '2. 情報入力': '2. Enter details',
+    '3. 投稿する': '3. Post',
+    '画像を複数選択': 'Select multiple images',
+    'アニメーションGIF': 'Animated GIF',
+    'PNG形式、JPEG形式のイラストを動かすことができます。': 'You can animate PNG and JPEG illustrations. ',
+    'うごくイラストのサンプルはこちら': 'View Ugoira sample',
+    '投稿に失敗した場合、容量・枚数を変更するか、現在お使いのブラウザ以外で投稿をお試しください。それでも投稿できない場合、エラーの内容など具体的な状況を':
+      'If posting fails, try adjusting file size/count or using another browser. If it still fails, please send error details via the ',
+    'お問い合わせフォーム': 'contact form',
+    'からご連絡ください。': '.',
+    'ご自身が手がけた作品か許諾が取れている作品のみ投稿してください。':
+      'Only post works you created or have permission to post. ',
+    'に違反する作品は削除の対象となります。': ' — violating works may be deleted.',
+    'ファイルのアップロードに時間がかかる場合があります。': 'File uploads may take some time.',
+    '投稿形式': 'Posting format',
+    'シリーズ作品': 'Series',
+    '読み切り作品': 'Standalone',
+    '連載作品や短編集の一編などいくつかにわかれた作品を書くときはシリーズ作品を選択してください。':
+      'Select "Series" when writing multi-part works such as serials or short story collections.',
+    'シリーズ作品を投稿する場合、はじめにシリーズを作成する必要があります。':
+      'To post a series work, you must create a series first.',
+    '表現内容': 'Content',
+    'シナリオ・登場人物・設定等を含め、すべてを自身で創作した作品（一次創作）の場合は選択してください。':
+      'Select if the entire work (story, characters, setting, etc.) is your own original creation.',
+    '表紙': 'Cover',
+    '表紙のプレビュー': 'Cover preview',
+    'プレビュー': 'Preview',
+    '詳細設定': 'Advanced settings',
+    '下書きに表紙情報は保存されません。': 'Cover settings are not saved in drafts.',
+    '下書きや予約投稿をご利用の場合、イメージレスポンスは設定できません。':
+      'Image responses cannot be set for drafts or scheduled posts.',
     'キャンセル': 'Cancel',
     '確認': 'Confirm',
     '確認する': 'Confirm',
@@ -684,7 +744,7 @@
     '投稿を作成': 'Create post',
     '下書き': 'Drafts',
     '下書き保存': 'Save draft',
-    '予約投稿': 'Scheduled posts',
+    '予約投稿': 'Schedule post',
     '公開中': 'Published',
     '非公開にする': 'Make private',
     '公開する': 'Publish',
@@ -855,6 +915,13 @@
     [/^\+(\d[\d,]*)コバン$/, '+$1 coban'],
     [/^(\d[\d,]*)コバン\s*（(\d[\d,]*)円）$/, '$1 coban (¥$2)'],
     [/^ボーナス\s*\+(\d[\d,]*)コバン$/, 'Bonus +$1 coban'],
+
+    // Upload / Submit Work patterns
+    [/^タグ\s*（例[:：].*）$/, 'Tags (e.g., original, girl, traditional)'],
+    [/^1枚(\d+MB)以内、最大(\d+)枚\s*（合計(\d+MB)以内まで）$/, 'Up to $1 per image, max $2 images ($3 total)'],
+    [/^画像を複数アップロードする場合、最大(\d+)枚までアップロードできます$/, 'When uploading multiple images, up to $1 images can be uploaded.'],
+    [/^(.+?)\s*-\s*自動で判定$/, (_, lang) => `${EXACT_DICT[lang] || lang} - Auto-detected`],
+    [/^(\d{1,2})月(\d{1,2})日\s*まで$/, 'Until $1/$2'],
 
     // Pixiv Encyclopedia (dic.pixiv.net) patterns
     [/^pixivで「(.+)」のイラストを見る$/, 'View "$1" illustrations on pixiv'],
@@ -1326,7 +1393,7 @@
     return null;
   }
 
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE', 'SVG', 'TITLE']);
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'SVG', 'TITLE']);
 
   function isSkippableElement(el) {
     if (!el || el.nodeType !== Node.ELEMENT_NODE) return false;
@@ -1338,7 +1405,7 @@
   function processTextNode(node) {
     if (!enabled) return;
     const parent = node.parentElement;
-    if (!parent || isSkippableElement(parent)) return;
+    if (!parent || parent.tagName === 'TEXTAREA' || isSkippableElement(parent)) return;
 
     const raw = node.nodeValue;
     if (!raw || !HAS_JAPANESE.test(raw)) return;
