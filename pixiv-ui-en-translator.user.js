@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pixiv / FANBOX / pixivcoban / Encyclopedia UI Translator (JA → EN)
 // @namespace    https://github.com/Naitrate/pixiv-en-translator
-// @version      1.3.0
+// @version      1.3.1
 // @description  Translates Pixiv, FANBOX, and Pixiv Encyclopedia UI to English, restores official Pixiv English tag translations & descriptions, auto-redirects dic.pixiv.net to en-dic.pixiv.net (or translates JP-only entries), and machine-translates pixivcoban — while keeping your Pixiv account language set to Japanese.
 // @author       Naitrate
 // @homepageURL  https://github.com/Naitrate/pixiv-en-translator
@@ -64,7 +64,7 @@
       return /^\/(settings|setting_|money|request\/manage)/.test(path);
     }
     if (IS_FANBOX) {
-      return /^\/(manage|settings|payment)/.test(path);
+      return /^\/(manage|settings|payment|payments|user\/(settings|notification))/.test(path);
     }
     return false;
   }
@@ -650,6 +650,69 @@
     'サービス一覧': 'Services',
 
     // --- FANBOX Specific UI ---
+    '投稿管理': 'Manage posts',
+    'プラン管理': 'Manage plans',
+    'クリエイター設定': 'Creator settings',
+    'ファン一覧': 'Supporters',
+    'おたより': 'Messages',
+    '支援金管理/振込': 'Earnings & payouts',
+    'FANBOXプリントとは': 'About FANBOX Print',
+    'コンテンツ提供者申請': 'Apply as content provider',
+    'クリエイター優待': 'Creator perks',
+    '決済履歴': 'Payment history',
+    'クリエイター・タグを検索': 'Search creators & tags',
+    'ユーザーアイコン': 'User icon',
+    '画像を削除する': 'Remove image',
+    '閲覧設定': 'Viewing settings',
+    'R-18コンテンツを表示する': 'Show R-18 content',
+    'アプリケーション連携': 'Connected apps',
+    '連携を解除': 'Disconnect',
+    '連携する': 'Connect',
+    'クリエイターのDiscordサーバーに参加できるようになります。詳細は':
+      "You'll be able to join creators' Discord servers. See ",
+    'Discord連携について': 'About Discord integration',
+    'をご確認ください。': ' for details.',
+    'サーバーに参加可能なクリエイターを見る': 'View creators with joinable servers',
+    'ここにはあなたを支援するプランが表示されます。': 'Plans for supporting you will appear here.',
+    'ここにはあなたを支援する': 'Plans for supporting you',
+    'プランが表示されます。': 'will appear here.',
+    'プランを追加する': 'Add a plan',
+    'クリエイターページを見る': 'View creator page',
+    '支援しているクリエイターはいません': 'You are not supporting any creators',
+    'フォローしているクリエイターはいません': 'You are not following any creators',
+    '記事を書く': 'Create post',
+    '投稿を作成': 'Create post',
+    '下書き': 'Drafts',
+    '下書き保存': 'Save draft',
+    '予約投稿': 'Scheduled posts',
+    '公開中': 'Published',
+    '非公開にする': 'Make private',
+    '公開する': 'Publish',
+    '支払い状況': 'Payment status',
+    '決済完了': 'Paid',
+    '決済失敗': 'Payment failed',
+    '未決済': 'Unpaid',
+    '次回更新日': 'Next renewal date',
+    '初回支援日': 'First supported on',
+    '最終決済日': 'Last payment date',
+    'お支払い金額': 'Payment amount',
+    '支援プラン': 'Support plan',
+    '支援中のユーザー': 'Supporting users',
+    'メールで受け取る': 'Receive via email',
+    '新しい投稿': 'New posts',
+    'クリエイターからのお知らせ': 'Creator announcements',
+    'コメントの返信': 'Comment replies',
+    'FANBOXからのお知らせ': 'FANBOX announcements',
+    'pixivcobanで支払う': 'Pay with pixivcoban',
+    'pixivcoban残高': 'pixivcoban balance',
+    '別の支払い方法を選択': 'Choose another payment method',
+    'このプランで支援する': 'Support with this plan',
+    'プランを編集': 'Edit plan',
+    'プランを削除': 'Delete plan',
+    '月額料金': 'Monthly price',
+    'プラン名': 'Plan name',
+    'プランの説明': 'Plan description',
+    'カバー画像': 'Cover image',
     '支援中のクリエイター': 'Supported creators',
     'フォロー中のクリエイター': 'Following creators',
     'クリエイターを探す': 'Find creators',
@@ -779,7 +842,8 @@
   ];
 
   const PATTERN_RULES = [
-    // FANBOX plan notices & pricing
+    // FANBOX plan notices, integrations & pricing
+    [/^連携中[：:]\s*(.+)$/, 'Connected: $1'],
     [/^この投稿は(\d[\d,]*)円以上のプランで閲覧できます$/, 'This post is available for ¥$1+/month plans'],
     [/^(\d[\d,]*)円以上のプラン限定$/, '¥$1+/month plans only'],
     [/^(\d[\d,]*)円以上のプラン$/, '¥$1+/month plans'],
